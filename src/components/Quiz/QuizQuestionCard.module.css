@@ -1,0 +1,196 @@
+.questionCard {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(99, 102, 241, 0.05));
+  border: 2px solid rgba(139, 92, 246, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+.difficultyBadge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.difficultyBadge[data-difficulty="easy"] {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  color: white;
+}
+
+.difficultyBadge[data-difficulty="medium"] {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+}
+
+.difficultyBadge[data-difficulty="hard"] {
+  background: linear-gradient(135deg, #fa709a, #fee140);
+  color: #333;
+}
+
+.categoryTag {
+  display: inline-block;
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--accent-primary);
+  padding: 0.4rem 1rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.questionText {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.optionsGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.optionButton {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(139, 92, 246, 0.3);
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.optionButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.optionButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+.optionButton:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.optionLetter {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Light mode - add shadow for better definition */
+:root[data-theme="light"] .optionLetter {
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.optionButton.selected {
+  border-color: var(--accent-primary);
+  background: rgba(139, 92, 246, 0.1);
+  transform: scale(1.02);
+}
+
+.optionButton.correct {
+  border-color: #38ef7d;
+  background: linear-gradient(135deg, rgba(17, 153, 142, 0.1), rgba(56, 239, 125, 0.1));
+  animation: correctPulse 0.5s ease;
+}
+
+.optionButton.correct .optionLetter {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.optionButton.incorrect {
+  border-color: #f45c43;
+  background: linear-gradient(135deg, rgba(235, 51, 73, 0.1), rgba(244, 92, 67, 0.1));
+  animation: incorrectShake 0.5s ease;
+}
+
+.optionButton.incorrect .optionLetter {
+  background: linear-gradient(135deg, #eb3349, #f45c43);
+}
+
+.optionButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.explanation {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: rgba(139, 92, 246, 0.1);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@keyframes correctPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes incorrectShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (max-width: 768px) {
+  .questionCard {
+    padding: 1.5rem;
+  }
+
+  .questionText {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .optionButton {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .optionLetter {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+}

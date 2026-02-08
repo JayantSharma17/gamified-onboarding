@@ -1,0 +1,49 @@
+.progressDots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.2);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.dotCurrent {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scale(1.3);
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.6);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.dotCorrect {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  border-color: #38ef7d;
+}
+
+.dotWrong {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+  border-color: #f45c43;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1.3); }
+  50% { transform: scale(1.5); }
+}
+
+@media (max-width: 768px) {
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .dotCurrent {
+    transform: scale(1.2);
+  }
+}

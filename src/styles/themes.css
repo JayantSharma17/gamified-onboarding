@@ -1,0 +1,40 @@
+/* ============================================
+   INTELLISMITH INDUCTION - THEME COLORS
+   ============================================ */
+
+/* Level-specific color schemes */
+.theme-welcome {
+  --level-primary: #6366f1;
+  --level-secondary: #8b5cf6;
+  --level-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.theme-level1 {
+  --level-primary: #3b82f6;
+  --level-secondary: #06b6d4;
+  --level-gradient: linear-gradient(135deg, #3b82f6, #06b6d4);
+}
+
+.theme-level2 {
+  --level-primary: #10b981;
+  --level-secondary: #22c55e;
+  --level-gradient: linear-gradient(135deg, #10b981, #22c55e);
+}
+
+.theme-level3 {
+  --level-primary: #f59e0b;
+  --level-secondary: #ff6b6b;
+  --level-gradient: linear-gradient(135deg, #f59e0b, #ff6b6b);
+}
+
+.theme-final {
+  --level-primary: #8b5cf6;
+  --level-secondary: #ec4899;
+  --level-gradient: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
+
+.theme-results {
+  --level-primary: #10b981;
+  --level-secondary: #06b6d4;
+  --level-gradient: linear-gradient(135deg, #10b981, #06b6d4);
+}

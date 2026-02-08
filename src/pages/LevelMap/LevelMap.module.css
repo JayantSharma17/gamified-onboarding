@@ -1,0 +1,449 @@
+.mapContainer {
+  min-height: 100vh;
+  padding: 80px var(--spacing-xl) var(--spacing-3xl);
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/* ======== Header ======== */
+.header {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.playerBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.playerAvatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.playerInfo {
+  flex: 1;
+}
+
+.playerNameText {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-secondary-start));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 2px 0;
+  line-height: 1.2;
+}
+
+.playerStats {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ======== Level Path ======== */
+.levelPath {
+  position: relative;
+  margin-bottom: var(--spacing-2xl);
+  padding-left: 40px;
+}
+
+.pathLineVertical {
+  position: absolute;
+  left: 19px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.pathLineFill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--color-primary-start), var(--color-secondary-start));
+  border-radius: var(--radius-full);
+  transition: height 0.8s ease;
+}
+
+/* ======== Level Row ======== */
+.levelRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.pathNode {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  border: 3px solid var(--color-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  transition: all var(--transition-base);
+}
+
+.pathNodeCompleted {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: white;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+}
+
+.pathNodeCurrent {
+  background: var(--color-bg-primary);
+  border-color: var(--color-primary-start);
+  color: var(--color-primary-start);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+  animation: nodePulse 2s ease-in-out infinite;
+}
+
+.pathNodeLocked {
+  opacity: 0.4;
+}
+
+/* ======== Level Card ======== */
+.levelCard {
+  flex: 1;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.levelCard:hover:not(.locked) {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px var(--card-shadow, rgba(99, 102, 241, 0.2));
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.levelCard.completed {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.levelCard.current {
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.levelCard.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(40%);
+}
+
+.cardStripe {
+  height: 4px;
+  width: 100%;
+}
+
+.cardBody {
+  padding: var(--spacing-lg);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.cardIconWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cardIcon {
+  font-size: 1.6rem;
+}
+
+.cardMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.levelTag {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 2px 0 0 0;
+  line-height: 1.2;
+}
+
+.statusIcon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.cardDesc {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gameType {
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-bg-tertiary);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.playButton {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary-start);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap var(--transition-fast);
+}
+
+.levelCard:hover .playButton {
+  gap: 8px;
+}
+
+.replayButton {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.currentPulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-primary-start);
+  animation: cardPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ======== Results Section ======== */
+.resultsSection {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.resultsCard {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.12));
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+.resultsEmoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--spacing-md);
+}
+
+.resultsTitle {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.resultsText {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.resultsBtn {
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.resultsBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+/* ======== Trophy Case ======== */
+.trophyCase {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+}
+
+.trophyTitle {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.badgesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* ======== Animations ======== */
+@keyframes nodePulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(99, 102, 241, 0.6);
+  }
+}
+
+@keyframes cardPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ======== Responsive ======== */
+@media (max-width: 700px) {
+  .mapContainer {
+    padding: 72px var(--spacing-md) var(--spacing-2xl);
+  }
+
+  .levelPath {
+    padding-left: 32px;
+  }
+
+  .pathLineVertical {
+    left: 15px;
+  }
+
+  .pathNode {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+
+  .playerBadge {
+    gap: var(--spacing-md);
+  }
+
+  .playerNameText {
+    font-size: 1.3rem;
+  }
+
+  .playerAvatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+  }
+
+  .cardBody {
+    padding: var(--spacing-md);
+  }
+
+  .cardIconWrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cardIcon {
+    font-size: 1.3rem;
+  }
+
+  .cardTitle {
+    font-size: 0.95rem;
+  }
+
+  .cardDesc {
+    font-size: 0.8rem;
+  }
+
+  .resultsCard {
+    padding: var(--spacing-lg);
+  }
+
+  .resultsTitle {
+    font-size: 1.4rem;
+  }
+
+  .trophyCase {
+    padding: var(--spacing-md);
+  }
+
+  .badgesGrid {
+    grid-template-columns: 1fr;
+  }
+}

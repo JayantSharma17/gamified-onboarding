@@ -1,0 +1,518 @@
+.container {
+  min-height: 100vh;
+  padding: 80px var(--spacing-xl) var(--spacing-3xl);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.playerName {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+}
+
+/* Grade */
+.gradeSection {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.gradeCircle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 6px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-md);
+  background: var(--color-bg-secondary);
+}
+
+.gradeText {
+  font-family: var(--font-accent);
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.gradeLabel {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+}
+
+.totalScore {
+  font-family: var(--font-accent);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Stats */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.statCard {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.statCard .statValue {
+  font-family: var(--font-accent);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary-start);
+}
+
+.statCard .statLabel {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+/* Badges */
+.badgesSection,
+.leaderboardSection {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.badgesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Leaderboard */
+.leaderboardTable {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.leaderboardRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all var(--transition-base);
+}
+
+.leaderboardRow.currentPlayer {
+  border-color: var(--color-primary-start);
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.rank {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-accent);
+  min-width: 40px;
+}
+
+.lbName {
+  flex: 1;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.lbScore {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  color: var(--color-primary-start);
+}
+
+.lbGrade {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  color: var(--color-accent);
+  min-width: 30px;
+  text-align: center;
+}
+
+/* Actions */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  justify-items: center;
+  gap: var(--spacing-md);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.certButton {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+.certButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.restartButton {
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+/* Light mode - add subtle border for better definition */
+:root[data-theme="light"] .restartButton {
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+}
+
+.restartButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+:root[data-theme="light"] .restartButton:hover {
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.5);
+}
+
+.mapButton {
+  background: transparent;
+  border: 2px solid var(--glass-border);
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+.mapButton:hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+/* Floating Map Button */
+.floatingMapButton {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  border: 3px solid rgba(99, 102, 241, 0.3);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  animation: float-bounce 3s ease-in-out infinite;
+}
+
+/* Light mode - darker border for visibility */
+:root[data-theme="light"] .floatingMapButton {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.floatingMapButton:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  animation: none;
+}
+
+:root[data-theme="light"] .floatingMapButton:hover {
+  border-color: rgba(99, 102, 241, 0.8);
+}
+
+.floatingMapButton:active {
+  transform: scale(0.95);
+}
+
+@keyframes float-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+  }
+}
+
+.downloadButton {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+/* Light mode - add subtle border for better definition */
+:root[data-theme="light"] .downloadButton {
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+}
+
+.downloadButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+:root[data-theme="light"] .downloadButton:hover {
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.5);
+}
+
+/* Certificate Modal */
+.certificateModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--spacing-xl);
+  backdrop-filter: blur(10px);
+}
+
+.certificateContent {
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  max-width: 850px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  z-index: 10;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.certificateImage {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  display: block;
+  margin-bottom: var(--spacing-lg);
+}
+
+.modalActions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+.modalDownloadButton {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modalDownloadButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.modalCloseButton {
+  background: transparent;
+  border: 2px solid var(--glass-border);
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.modalCloseButton:hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 72px var(--spacing-md) var(--spacing-2xl);
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .gradeCircle {
+    width: 110px;
+    height: 110px;
+  }
+
+  .gradeText {
+    font-size: 3rem;
+  }
+
+  .gradeLabel {
+    font-size: 1.2rem;
+  }
+
+  .totalScore {
+    font-size: 1.5rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .statCard .statValue {
+    font-size: 1.5rem;
+  }
+
+  .badgesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .leaderboardRow {
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .actions button {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .certificateModal {
+    padding: var(--spacing-md);
+  }
+
+  .certificateContent {
+    padding: var(--spacing-lg);
+  }
+
+  .modalActions {
+    flex-direction: column;
+  }
+
+  .modalActions button {
+    width: 100%;
+  }
+
+  .floatingMapButton {
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+  }
+}

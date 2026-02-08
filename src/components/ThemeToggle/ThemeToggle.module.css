@@ -1,0 +1,23 @@
+.toggle {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  padding: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.toggle:hover {
+  background: var(--color-primary-start);
+  border-color: var(--color-primary-start);
+  color: white;
+}
+
+.toggle.light {
+  color: var(--color-accent);
+}

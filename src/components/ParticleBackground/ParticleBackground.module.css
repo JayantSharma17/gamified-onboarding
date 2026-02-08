@@ -1,0 +1,199 @@
+/* ==============================
+   Global Animated Background
+   ============================== */
+
+.bgContainer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-background);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Animated base gradient that slowly shifts */
+.gradientMesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+  background-size: 200% 200%;
+  animation: meshShift 25s ease-in-out infinite;
+}
+
+@keyframes meshShift {
+  0%, 100% { background-position: 0% 0%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+}
+
+/* Floating gradient orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--orb-opacity);
+  will-change: transform;
+}
+
+.orb1 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+  top: -10%;
+  left: -5%;
+  animation: float1 22s ease-in-out infinite;
+}
+
+.orb2 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%);
+  bottom: -5%;
+  right: -5%;
+  animation: float2 28s ease-in-out infinite;
+}
+
+.orb3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+  top: 40%;
+  left: 55%;
+  animation: float3 20s ease-in-out infinite;
+}
+
+.orb4 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, transparent 70%);
+  top: 15%;
+  right: 20%;
+  animation: float4 24s ease-in-out infinite;
+}
+
+.orb5 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+  bottom: 25%;
+  left: 10%;
+  animation: float5 19s ease-in-out infinite;
+}
+
+/* Aurora / northern lights band */
+.aurora {
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    transparent 30%,
+    rgba(99, 102, 241, 0.04) 40%,
+    rgba(16, 185, 129, 0.03) 50%,
+    rgba(139, 92, 246, 0.04) 60%,
+    transparent 70%
+  );
+  animation: auroraMove 30s ease-in-out infinite;
+  transform: rotate(-15deg);
+}
+
+@keyframes auroraMove {
+  0%, 100% { transform: rotate(-15deg) translateY(0); }
+  50% { transform: rotate(-15deg) translateY(15%); }
+}
+
+/* Subtle dot grid overlay */
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Twinkling stars */
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--star-color);
+  border-radius: 50%;
+  animation: twinkle var(--twinkle-duration) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* Top edge glow accent */
+.topGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 10%,
+    rgba(99, 102, 241, 0.3) 30%,
+    rgba(139, 92, 246, 0.4) 50%,
+    rgba(16, 185, 129, 0.3) 70%,
+    transparent 90%
+  );
+  box-shadow: 0 0 30px 10px rgba(99, 102, 241, 0.08);
+}
+
+/* Orb float animations */
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(60px, 40px) scale(1.08); }
+  50% { transform: translate(100px, 80px) scale(1.02); }
+  75% { transform: translate(-20px, 60px) scale(0.95); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-50px, -40px) scale(1.05); }
+  50% { transform: translate(-80px, -70px) scale(0.92); }
+  75% { transform: translate(30px, -30px) scale(1.08); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-60px, -40px) scale(1.12); }
+  66% { transform: translate(40px, 30px) scale(0.88); }
+}
+
+@keyframes float4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, 60px) scale(1.1); }
+  66% { transform: translate(-40px, -50px) scale(0.92); }
+}
+
+@keyframes float5 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(70px, -30px) scale(1.15); }
+  66% { transform: translate(-50px, 40px) scale(0.9); }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .aurora,
+  .gradientMesh,
+  .star {
+    animation: none;
+  }
+}
