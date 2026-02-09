@@ -46,7 +46,11 @@
 .badgeIcon svg {
   color: white;
   stroke: white;
-  fill: currentColor;
+  fill: none;
+}
+
+.badgeIcon svg path {
+  stroke: white;
 }
 
 /* Light mode - add shadow for better definition */

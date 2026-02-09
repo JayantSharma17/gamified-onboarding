@@ -390,13 +390,14 @@
 
 .inputIcon {
   position: absolute;
-  left: 1.2rem;
+  left: 1rem;
   color: var(--color-text-muted);
   opacity: 0.5;
-  font-size: 1.1rem;
+  font-size: 1rem;
   pointer-events: none;
   z-index: 2;
   transition: all 0.2s ease;
+  display: none;
 }
 
 .inputWrapper:hover .inputIcon {
@@ -411,7 +412,7 @@
 
 .nameInput {
   width: 100%;
-  padding: 1rem 1.3rem 1rem 3rem;
+  padding: 1rem 1.2rem;
   background: var(--color-bg-secondary);
   border: 2px solid var(--glass-border);
   border-radius: 12px;
